@@ -3,11 +3,17 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
+// Importar rotas
+const clientesRoutes = require('./routes/clientes.routes');
+
 const app = express();
 
 // Configurações
 app.use(cors());
 app.use(express.json());
+
+// Rotas da API
+app.use('/api/clientes', clientesRoutes);
 
 // Rota inicial
 app.get('/', (req, res) => {
