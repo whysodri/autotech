@@ -1,0 +1,19 @@
+
+# Dependências
+node_modules/
+
+# Variáveis de ambiente e senhas
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Arquivos gerados
+dist/
+coverage/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
