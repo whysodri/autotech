@@ -243,3 +243,33 @@ router.put('/:id', async (req, res) => {
         });
     }
 });
+
+
+ // DELETE - Excluir veículo
+router.delete('/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const [resultado] = await db.query(
+            'DELETE FROM veiculos WHERE id = ?',
+            [id]
+        );
+
+        if (resultado.affectedRows === 0) {
+            return res.status(404).json({
+                mensagem: 'Veículo não encontrado.'
+            });
+        }
+
+        res.json({
+            mensagem: 'Veículo excluído com sucesso!'
+        });
+
+    } catch (erro) {
+        console.error('Erro ao excluir veículo:', erro);
+
+        res.status(500).json({
+            mensagem: 'Erro ao excluir veículo.'
+        });
+    }
+});
