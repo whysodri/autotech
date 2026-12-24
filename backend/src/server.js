@@ -1,3 +1,4 @@
+const servicosRoutes = require('./routes/servicos.routes');
 const funcionariosRoutes = require('./routes/funcionarios.routes');
 const ordensRoutes = require('./routes/ordens.routes');
 const express = require('express');
@@ -19,7 +20,7 @@ app.use('/api/clientes', clientesRoutes);
 app.use('/api/veiculos', veiculosRoutes);
 app.use('/api/ordens', ordensRoutes);
 app.use('/api/funcionarios', funcionariosRoutes);
-
+app.use('/api/servicos', servicosRoutes);
 // Rota inicial
 app.get('/', (req, res) => {
     res.json({
