@@ -1,3 +1,4 @@
+const funcionariosRoutes = require('./routes/funcionarios.routes');
 const ordensRoutes = require('./routes/ordens.routes');
 const express = require('express');
 const cors = require('cors');
@@ -17,6 +18,7 @@ app.use(express.json());
 app.use('/api/clientes', clientesRoutes);
 app.use('/api/veiculos', veiculosRoutes);
 app.use('/api/ordens', ordensRoutes);
+app.use('/api/funcionarios', funcionariosRoutes);
 
 // Rota inicial
 app.get('/', (req, res) => {
