@@ -5,6 +5,7 @@ const express = require('express');
 const cors = require('cors');
 const veiculosRoutes = require('./routes/veiculos.routes');
 require('dotenv').config();
+const estoqueRoutes = require('./routes/estoque.routes');
 
 // Importar rotas
 const clientesRoutes = require('./routes/clientes.routes');
@@ -21,6 +22,7 @@ app.use('/api/veiculos', veiculosRoutes);
 app.use('/api/ordens', ordensRoutes);
 app.use('/api/funcionarios', funcionariosRoutes);
 app.use('/api/servicos', servicosRoutes);
+app.use('/api/estoque', estoqueRoutes);
 // Rota inicial
 app.get('/', (req, res) => {
     res.json({
